@@ -2,6 +2,7 @@ import sqlite3
 
 from fastapi import APIRouter, HTTPException, Query
 
+from bookshelf import services
 from bookshelf.database import get_connection
 from bookshelf.models import BookCreate, BookResponse, BookUpdate
 
@@ -44,6 +45,12 @@ def search_books(
             (f"%{q}%", f"%{q}%"),
         ).fetchall()
     return [BookResponse(**dict(row)) for row in rows]
+
+
+@router.get("/top", response_model=list[BookResponse])
+def top_books(n: int = Query(default=5, ge=1, le=50)) -> list[BookResponse]:
+    with get_connection() as conn:
+        return services.get_top_books(conn, n)
 
 
 @router.get("/", response_model=list[BookResponse])
