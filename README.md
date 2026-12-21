@@ -141,10 +141,9 @@ All chapters are complete.
 - The last full test run reported 39 passed and 1 expected failure.
 
 **Resume here:** finish the fixtures chapter (factory and parametrized fixtures),
-then finish the parametrization and markers exercises. Review the checksum
-expected-failure test: its all-zero ISBN example has a valid checksum and is
-not a suitable example of a checksum failure. Continue with writing testable
-code and test suite organization.
+then finish the parametrization and markers exercises, including the expected
+failure for ISBN checksum validation. Continue with writing testable code and
+test suite organization.
 
 ## Notes
 

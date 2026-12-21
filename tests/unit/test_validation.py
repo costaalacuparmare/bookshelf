@@ -44,4 +44,4 @@ def test_year_validation(year: int, should_raise: bool):
 
 @pytest.mark.xfail(reason="ISBN check digit is not validated yet")
 def test_validate_isbn_checksum():
-    assert services.validate_isbn("0000000000") is False
+    assert services.validate_isbn("9780132350885") is False
