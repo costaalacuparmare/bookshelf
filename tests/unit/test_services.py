@@ -1,7 +1,8 @@
 import pytest
+from fastapi.testclient import TestClient
+
 from bookshelf import services
 from bookshelf.main import app
-from fastapi.testclient import TestClient
 
 
 def test_average_rating_no_reviews():

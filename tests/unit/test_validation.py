@@ -1,7 +1,8 @@
 import pytest
+from pydantic import ValidationError
+
 from bookshelf import services
 from bookshelf.models import BookCreate
-from pydantic import ValidationError
 
 
 @pytest.mark.parametrize(

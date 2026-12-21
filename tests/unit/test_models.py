@@ -1,8 +1,9 @@
 from datetime import date
 
 import pytest
-from bookshelf.models import BookCreate, ReviewCreate
 from pydantic import ValidationError
+
+from bookshelf.models import BookCreate, ReviewCreate
 
 
 def test_book_create_valid():
