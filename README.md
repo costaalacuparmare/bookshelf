@@ -133,6 +133,19 @@ All chapters are complete.
 - Book and review routers, wired up in `main.py`.
 - Verified by hand against every endpoint and the validation cases.
 
+### Lab 2 (Part II): Testing & Quality Gates (in progress)
+
+- Added model and service tests using pytest, including search and top-rated books.
+- Added the `/books/top` endpoint and shared database and sample-data fixtures.
+- Started parametrized validation tests and declared `slow` and `integration` markers.
+- The last full test run reported 39 passed and 1 expected failure.
+
+**Resume here:** finish the fixtures chapter (factory and parametrized fixtures),
+then finish the parametrization and markers exercises. Review the checksum
+expected-failure test: its all-zero ISBN example has a valid checksum and is
+not a suitable example of a checksum failure. Continue with writing testable
+code and test suite organization.
+
 ## Notes
 
 - SQLite is for development only. Lab 4 moves the project to PostgreSQL in Docker.

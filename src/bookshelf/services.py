@@ -32,3 +32,8 @@ def get_top_books(conn: sqlite3.Connection, n: int) -> list[BookResponse]:
         (n,),
     ).fetchall()
     return [BookResponse(**dict(row)) for row in rows]
+
+
+def validate_isbn(isbn: str) -> bool:
+    digits = isbn.replace("-", "").replace(" ", "")
+    return digits.isdigit() and len(digits) in (10, 13)

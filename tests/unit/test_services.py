@@ -101,3 +101,14 @@ def test_top_books_endpoint_rejects_out_of_range_limit(db_conn, limit):
 
     assert response.status_code == 422
     assert response.json()["detail"][0]["loc"] == ["query", "n"]
+
+
+@pytest.mark.slow
+def test_search_books_large_dataset(db_conn):
+    db_conn.executemany(
+        "INSERT INTO books (title, author, isbn, year) VALUES (?, ?, ?, ?)",
+        [(f"Book {i}", "Author", f"{i:013d}", 2000) for i in range(10_000)],
+    )
+    db_conn.commit()
+
+    assert len(services.search_books(db_conn, "Book 99")) == 111
